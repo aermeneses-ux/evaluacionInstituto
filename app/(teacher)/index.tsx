@@ -1,13 +1,17 @@
 import { router } from "expo-router";
-import {View, Text, Button} from "react-native";
+import { View, Text, Button } from "react-native";
 
-export default function HomeTeacher(){
-    return(
+export default function HomeTeacher() {
+    return (
         <View>
             <Text>Home Teacher</Text>
             <Button
                 title="Parametros"
                 onPress={() => router.push('/parameter')}
+            />
+            <Button
+                title="Evaluación"
+                onPress={() => router.push("/(teacher)/evaluation")}
             />
         </View>
     )
