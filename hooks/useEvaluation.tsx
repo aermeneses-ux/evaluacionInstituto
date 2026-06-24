@@ -3,7 +3,7 @@ import { create } from "axios";
 import { Student, CriteriaKeys, ParametersKeys } from "../types/evaluationTypes";
 
 // Configuración de la API conectada a tu servidor local de Laravel
-// Nota: Si pruebas en un celular real con Expo, cambia 127.0.0.1 por la IP de tu PC (ej: 192.168.1.15)
+// Nota: Si pruebas en un celular real con Expo, cambia 127.0.0.1 por la IP de la PC (ej: 192.168.1.15)
 const api = create({ baseURL: "http://127.0.0.1:8000/api" });
 
 export const useEvaluation = () => {
@@ -50,7 +50,7 @@ export const useEvaluation = () => {
             }
         };
         fetchData();
-    }, []); // 👈 Coma corregida correctamente aquí
+    }, []);
 
     // Filtrado optimizado de estudiantes mediante useMemo (evita recálculos innecesarios)
     const filteredStudents = useMemo(() => {
@@ -114,7 +114,7 @@ export const useEvaluation = () => {
         setShowConfirm(false);
 
         const payload = {
-            internshipId: 1, // Cambiar dinámicamente según la lógica de tu negocio
+            internshipId: 1, // Cambiar dinámicamente según la lógica puesta
             company_score: Number(scores.paramScore),
             institution_score: Number(scores.criteriaScore),
             final_score: Number(scores.finalScore),
