@@ -1,14 +1,11 @@
-import "../global.css";
-import { StatusBar } from "expo-status-bar";
-import "react-native-reanimated";
-import { AuthProvider } from "../context/authContext/authContex";
-import RootLayoutNav from "./rootLayoutNav";
+import { Stack } from "expo-router";
 
-export default function RootLayout() {
+
+export default function Layout() {
     return (
-        <AuthProvider>
-            <RootLayoutNav />
-            <StatusBar style="auto" />
-        </AuthProvider>
+        <Stack>
+            <Stack.Screen name="index" options={{ title: "Pagina principal" }} />
+            <Stack.Screen name="qualification" options={{ title: "Evaluacion docente" }} />
+        </Stack>
     );
 }
